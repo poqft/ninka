@@ -1,0 +1,1172 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Нин Гуан</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Crimson+Pro:wght@300;400;500;600&family=Noto+Serif+JP:wght@300;400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        :root {
+            --primary-dark: #2c1b1b;
+            --primary-light: #f8f5f2;
+            --accent-red: #c53d3d;
+            --accent-gold: #d4af37;
+            --accent-stone: #a89f94;
+            --accent-basalt: #4a4a4a;
+        }
+        
+        body {
+            font-family: 'Crimson Pro', serif;
+            background-color: var(--primary-light);
+            color: var(--primary-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            padding: 0 20px;
+        }
+        
+        header {
+            background: linear-gradient(135deg, var(--primary-dark) 0%, #3a2a2a 100%);
+            color: var(--primary-light);
+            padding: 60px 20px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        /* Геометрические линии */
+        .geo-line {
+            position: absolute;
+            background: var(--accent-gold);
+            opacity: 0.08;
+        }
+        
+        .line-1 {
+            width: 1px;
+            height: 100%;
+            left: 10%;
+            top: 0;
+        }
+        
+        .line-2 {
+            width: 1px;
+            height: 80%;
+            right: 15%;
+            top: 10%;
+        }
+        
+        .line-3 {
+            width: 100%;
+            height: 1px;
+            left: 0;
+            top: 30%;
+        }
+        
+        .line-4 {
+            width: 100%;
+            height: 1px;
+            left: 0;
+            bottom: 25%;
+        }
+        
+        /* Дополнительные геометрические линии */
+        .line-5 {
+            width: 1px;
+            height: 60%;
+            left: 25%;
+            top: 20%;
+        }
+        
+        .line-6 {
+            width: 1px;
+            height: 50%;
+            right: 25%;
+            bottom: 10%;
+        }
+        
+        .line-7 {
+            width: 40%;
+            height: 1px;
+            left: 5%;
+            top: 45%;
+        }
+        
+        .line-8 {
+            width: 30%;
+            height: 1px;
+            right: 10%;
+            bottom: 40%;
+        }
+        
+        .mineral-dot {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-red);
+            opacity: 0.3;
+        }
+        
+        .dot-1 { top: 20%; left: 20%; }
+        .dot-2 { top: 60%; left: 15%; }
+        .dot-3 { top: 40%; right: 25%; }
+        .dot-4 { bottom: 30%; right: 20%; }
+        .dot-5 { top: 25%; left: 50%; }
+        .dot-6 { top: 70%; left: 30%; }
+        .dot-7 { bottom: 20%; left: 40%; }
+        .dot-8 { top: 15%; right: 30%; }
+        
+        /* Кристаллические формы */
+        .crystal-shape {
+            position: absolute;
+            border: 1px solid rgba(212, 175, 55, 0.08);
+            transform: rotate(45deg);
+        }
+        
+        .crystal-1 { 
+            top: 15%; 
+            right: 10%; 
+            width: 40px; 
+            height: 40px; 
+        }
+        
+        .crystal-2 { 
+            bottom: 20%; 
+            left: 8%; 
+            width: 30px; 
+            height: 30px; 
+        }
+        
+        .crystal-3 { 
+            top: 40%; 
+            left: 5%; 
+            width: 25px; 
+            height: 25px; 
+            transform: rotate(0deg);
+            border: none;
+            border-left: 1px solid rgba(197, 61, 61, 0.1);
+            border-right: 1px solid rgba(197, 61, 61, 0.1);
+        }
+        
+        .crystal-4 { 
+            bottom: 35%; 
+            right: 5%; 
+            width: 20px; 
+            height: 20px; 
+            transform: rotate(22.5deg);
+        }
+        
+        /* Геометрические треугольники */
+        .geo-triangle {
+            position: absolute;
+            width: 0;
+            height: 0;
+            border-style: solid;
+            opacity: 0.03;
+        }
+        
+        .triangle-1 {
+            border-width: 0 15px 26px 15px;
+            border-color: transparent transparent var(--accent-gold) transparent;
+            top: 10%;
+            left: 15%;
+            transform: rotate(45deg);
+        }
+        
+        .triangle-2 {
+            border-width: 26px 15px 0 15px;
+            border-color: var(--accent-red) transparent transparent transparent;
+            bottom: 15%;
+            right: 20%;
+            transform: rotate(-30deg);
+            opacity: 0.05;
+        }
+        
+        /* Минималистичные круги */
+        .geo-circle {
+            position: absolute;
+            border-radius: 50%;
+            border: 1px solid rgba(168, 159, 148, 0.07);
+        }
+        
+        .circle-1 {
+            width: 80px;
+            height: 80px;
+            top: 10%;
+            left: 5%;
+        }
+        
+        .circle-2 {
+            width: 120px;
+            height: 120px;
+            bottom: 10%;
+            right: 5%;
+        }
+        
+        .circle-3 {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            left: 90%;
+        }
+        
+        /* Вертикальные полосы в секциях */
+        .section-stripes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        
+        .stripe {
+            position: absolute;
+            width: 1px;
+            height: 100%;
+            background: linear-gradient(to bottom, transparent, rgba(168, 159, 148, 0.03), transparent);
+        }
+        
+        .stripe-1 { left: 15%; }
+        .stripe-2 { left: 30%; }
+        .stripe-3 { left: 45%; }
+        .stripe-4 { left: 60%; }
+        .stripe-5 { left: 75%; }
+        .stripe-6 { left: 85%; }
+        
+        /* Текстура фона */
+        .texture-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            background-image: 
+                radial-gradient(circle at 20% 30%, rgba(212, 175, 55, 0.02) 1px, transparent 1px),
+                radial-gradient(circle at 80% 70%, rgba(197, 61, 61, 0.02) 1px, transparent 1px);
+            background-size: 50px 50px, 30px 30px;
+            pointer-events: none;
+        }
+        
+        /* Геометрические акценты для текста */
+        .text-accent {
+            position: absolute;
+            color: var(--accent-stone);
+            opacity: 0.1;
+            font-size: 1.2rem;
+            z-index: -1;
+        }
+        
+        .accent-1 { top: -10px; left: 0; }
+        .accent-2 { bottom: -10px; right: 0; }
+        
+        .header-content {
+            position: relative;
+            z-index: 2;
+            max-width: 800px;
+        }
+        
+        h1 {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 3.5rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            letter-spacing: 3px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        h1:after {
+            content: '';
+            position: absolute;
+            width: 60%;
+            height: 1px;
+            background-color: var(--accent-gold);
+            bottom: -10px;
+            left: 20%;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: var(--accent-gold);
+            margin-bottom: 40px;
+            font-weight: 300;
+            letter-spacing: 2px;
+        }
+        
+        .personal-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-top: 40px;
+        }
+        
+        .info-item {
+            text-align: center;
+            position: relative;
+            padding: 0 15px;
+        }
+        
+        .info-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 20px;
+            background-color: rgba(168, 159, 148, 0.15);
+        }
+        
+        .info-label {
+            font-size: 0.8rem;
+            color: var(--accent-stone);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .info-value {
+            font-size: 1rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        section {
+            padding: 80px 20px;
+            position: relative;
+        }
+        
+        .section-decor {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+        
+        .section-title {
+            font-family: 'Noto Serif JP', serif;
+            font-size: 2.2rem;
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            color: var(--primary-dark);
+            letter-spacing: 2px;
+        }
+        
+        .section-title:before {
+            content: '◇';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -40px;
+            color: var(--accent-red);
+            opacity: 0.3;
+            font-size: 1.2rem;
+        }
+        
+        .section-title:after {
+            content: '';
+            position: absolute;
+            width: 100px;
+            height: 2px;
+            background-color: var(--accent-red);
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .character-section {
+            background-color: var(--primary-light);
+        }
+        
+        .character-content {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .character-text {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            text-align: justify;
+            position: relative;
+            padding-left: 20px;
+            border-left: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .text-divider {
+            width: 60px;
+            height: 1px;
+            background-color: var(--accent-stone);
+            opacity: 0.2;
+            margin: 40px auto;
+            position: relative;
+        }
+        
+        .text-divider:before, .text-divider:after {
+            content: '';
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background-color: var(--accent-stone);
+            opacity: 0.3;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+        
+        .text-divider:before {
+            left: -15px;
+        }
+        
+        .text-divider:after {
+            right: -15px;
+        }
+        
+        .bio-section {
+            background-color: var(--primary-light);
+            position: relative;
+        }
+        
+        .bio-section:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0.08;
+        }
+        
+        .bio-section:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+            opacity: 0.08;
+        }
+        
+        .bio-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .bio-text {
+            font-size: 1.1rem;
+            margin-bottom: 35px;
+            text-align: justify;
+            position: relative;
+            padding-right: 20px;
+            border-right: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .bio-text:nth-child(odd) {
+            border-right: none;
+            padding-right: 0;
+            padding-left: 20px;
+            border-left: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .appearance-section {
+            background-color: var(--primary-light);
+        }
+        
+        .appearance-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+        
+        .appearance-text {
+            font-size: 1.1rem;
+            text-align: justify;
+            margin-bottom: 35px;
+            position: relative;
+            padding: 0 20px;
+        }
+        
+        .appearance-text:before {
+            content: '◆';
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--accent-gold);
+            opacity: 0.2;
+            font-size: 0.8rem;
+        }
+        
+        .appearance-text:after {
+            content: '◆';
+            position: absolute;
+            right: 0;
+            bottom: 0;
+            color: var(--accent-red);
+            opacity: 0.2;
+            font-size: 0.8rem;
+        }
+        
+        .image-container {
+            margin: 60px auto;
+            border-radius: 2px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            max-width: 500px;
+            position: relative;
+            border: 1px solid rgba(168, 159, 148, 0.08);
+        }
+        
+        .image-container:before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 1px solid rgba(168, 159, 148, 0.03);
+            z-index: -1;
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: transform 0.8s ease;
+        }
+        
+        .image-container:hover img {
+            transform: scale(1.02);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(44, 27, 27, 0.85), transparent);
+            color: white;
+            padding: 25px;
+            font-size: 0.85rem;
+            font-style: italic;
+            letter-spacing: 0.5px;
+            opacity: 0;
+            transition: opacity 0.5s ease;
+        }
+        
+        .image-container:hover .image-caption {
+            opacity: 1;
+        }
+        
+        /* Геометрические угловые акценты */
+        .corner-accent {
+            position: absolute;
+            width: 20px;
+            height: 20px;
+        }
+        
+        .corner-tl {
+            top: 20px;
+            left: 20px;
+            border-top: 1px solid rgba(168, 159, 148, 0.1);
+            border-left: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .corner-tr {
+            top: 20px;
+            right: 20px;
+            border-top: 1px solid rgba(168, 159, 148, 0.1);
+            border-right: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .corner-bl {
+            bottom: 20px;
+            left: 20px;
+            border-bottom: 1px solid rgba(168, 159, 148, 0.1);
+            border-left: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .corner-br {
+            bottom: 20px;
+            right: 20px;
+            border-bottom: 1px solid rgba(168, 159, 148, 0.1);
+            border-right: 1px solid rgba(168, 159, 148, 0.1);
+        }
+        
+        .vertical-divider {
+            position: fixed;
+            right: 40px;
+            top: 0;
+            height: 100vh;
+            width: 1px;
+            background: linear-gradient(to bottom, transparent, var(--accent-stone), transparent);
+            opacity: 0.05;
+            z-index: 90;
+            pointer-events: none;
+        }
+        
+        .vertical-divider.left {
+            left: 40px;
+            right: auto;
+        }
+        
+        /* Горизонтальные разделители */
+        .horizontal-divider {
+            position: fixed;
+            left: 0;
+            width: 100vw;
+            height: 1px;
+            background: linear-gradient(to right, transparent, var(--accent-stone), transparent);
+            opacity: 0.05;
+            z-index: 90;
+            pointer-events: none;
+        }
+        
+        .horizontal-divider.top {
+            top: 100px;
+        }
+        
+        .horizontal-divider.bottom {
+            bottom: 100px;
+        }
+        
+        .scroll-indicator {
+            position: fixed;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 100;
+            color: var(--accent-stone);
+            opacity: 0.4;
+            font-size: 0.9rem;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.6; }
+        }
+        
+        .nav-dots {
+            position: fixed;
+            right: 20px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            z-index: 100;
+        }
+        
+        .nav-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background-color: transparent;
+            border: 1px solid var(--accent-stone);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-dot:before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background-color: var(--accent-stone);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .nav-dot.active {
+            border-color: var(--accent-red);
+        }
+        
+        .nav-dot.active:before {
+            background-color: var(--accent-red);
+            opacity: 1;
+        }
+        
+        footer {
+            background-color: var(--primary-dark);
+            color: var(--primary-light);
+            padding: 60px 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        footer:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, var(--accent-gold), transparent);
+            opacity: 0.15;
+        }
+        
+        .footer-info {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .footer-item {
+            text-align: center;
+            position: relative;
+            padding: 0 15px;
+        }
+        
+        .footer-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            right: -15px;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 1px;
+            height: 20px;
+            background-color: rgba(168, 159, 148, 0.2);
+        }
+        
+        .footer-label {
+            font-size: 0.75rem;
+            color: var(--accent-stone);
+            margin-bottom: 5px;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
+        
+        .footer-value {
+            font-size: 0.95rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+        
+        .copyright {
+            font-size: 0.8rem;
+            color: var(--accent-stone);
+            opacity: 0.4;
+            letter-spacing: 1px;
+            margin-top: 40px;
+            position: relative;
+        }
+        
+        .copyright:before {
+            content: '◇';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            top: -25px;
+            opacity: 0.2;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title {
+                font-size: 1.8rem;
+            }
+            
+            .vertical-divider,
+            .vertical-divider.left,
+            .horizontal-divider {
+                display: none;
+            }
+            
+            .nav-dots {
+                right: 10px;
+            }
+            
+            .personal-info,
+            .footer-info {
+                gap: 20px;
+            }
+            
+            .info-item:not(:last-child):after,
+            .footer-item:not(:last-child):after {
+                display: none;
+            }
+            
+            .info-item {
+                width: 45%;
+                margin-bottom: 15px;
+            }
+            
+            .geo-circle,
+            .geo-triangle {
+                display: none;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            section {
+                padding: 60px 15px;
+            }
+            
+            .personal-info,
+            .footer-info {
+                flex-direction: column;
+                gap: 20px;
+            }
+            
+            .info-item {
+                width: 100%;
+            }
+            
+            .character-text,
+            .bio-text,
+            .appearance-text {
+                padding-left: 15px;
+                padding-right: 0;
+                border-left: 1px solid rgba(168, 159, 148, 0.1);
+                border-right: none;
+            }
+            
+            .bio-text:nth-child(odd) {
+                padding-left: 15px;
+                padding-right: 0;
+            }
+            
+            .corner-accent {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="vertical-divider"></div>
+    <div class="vertical-divider left"></div>
+    <div class="horizontal-divider top"></div>
+    <div class="horizontal-divider bottom"></div>
+    
+    <div class="texture-overlay"></div>
+    
+    <div class="nav-dots">
+        <div class="nav-dot active" data-section="header"></div>
+        <div class="nav-dot" data-section="character"></div>
+        <div class="nav-dot" data-section="bio"></div>
+        <div class="nav-dot" data-section="appearance"></div>
+    </div>
+    
+    <div class="scroll-indicator">Scroll</div>
+    
+    <header id="header">
+        <div class="geo-line line-1"></div>
+        <div class="geo-line line-2"></div>
+        <div class="geo-line line-3"></div>
+        <div class="geo-line line-4"></div>
+        <div class="geo-line line-5"></div>
+        <div class="geo-line line-6"></div>
+        <div class="geo-line line-7"></div>
+        <div class="geo-line line-8"></div>
+        
+        <div class="mineral-dot dot-1"></div>
+        <div class="mineral-dot dot-2"></div>
+        <div class="mineral-dot dot-3"></div>
+        <div class="mineral-dot dot-4"></div>
+        <div class="mineral-dot dot-5"></div>
+        <div class="mineral-dot dot-6"></div>
+        <div class="mineral-dot dot-7"></div>
+        <div class="mineral-dot dot-8"></div>
+        
+        <div class="crystal-shape crystal-1"></div>
+        <div class="crystal-shape crystal-2"></div>
+        <div class="crystal-shape crystal-3"></div>
+        <div class="crystal-shape crystal-4"></div>
+        
+        <div class="geo-triangle triangle-1"></div>
+        <div class="geo-triangle triangle-2"></div>
+        
+        <div class="geo-circle circle-1"></div>
+        <div class="geo-circle circle-2"></div>
+        <div class="geo-circle circle-3"></div>
+        
+        <div class="container header-content">
+            <h1>Нин Гуан</h1>
+            <div class="subtitle">глава корпуса Бета</div>
+            
+            <div class="image-container">
+                <div class="corner-accent corner-tl"></div>
+                <div class="corner-accent corner-tr"></div>
+                <div class="corner-accent corner-bl"></div>
+                <div class="corner-accent corner-br"></div>
+                <img src="2 фото.jpg" alt="Нин Гуан">
+                <div class="image-caption">Нин Гуан — исследователь недр</div>
+            </div>
+            
+            <div class="personal-info">
+                <div class="info-item">
+                    <div class="info-label">Имя</div>
+                    <div class="info-value">Нин Гуан</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Происхождение</div>
+                    <div class="info-value">Япония</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Принадлежность</div>
+                    <div class="info-value">Корпус Бета (Геолого-Вулканолог)</div>
+                </div>
+                <div class="info-item">
+                    <div class="info-label">Возраст</div>
+                    <div class="info-value">25 лет</div>
+                </div>
+            </div>
+        </div>
+    </header>
+    
+    <section class="character-section" id="character">
+        <div class="section-stripes">
+            <div class="stripe stripe-1"></div>
+            <div class="stripe stripe-2"></div>
+            <div class="stripe stripe-3"></div>
+            <div class="stripe stripe-4"></div>
+            <div class="stripe stripe-5"></div>
+            <div class="stripe stripe-6"></div>
+        </div>
+        <div class="section-decor"></div>
+        <div class="container">
+            <h2 class="section-title">Характер</h2>
+            <div class="character-content">
+                <div class="character-text">
+                    <span class="text-accent accent-1">◇</span>
+                    Её характер — это отражение недр, которым она посвятила жизнь. Он соткан из базальтовой твёрдости и вулканической страсти, скрытой под безупречным слоем пепла интеллектуальной сдержанности.
+                </div>
+                
+                <div class="character-text">
+                    Разум, отточенный как обсидиан. Её мышление — это работа скальпеля по горной породе: точная, безжалостно логичная и направленная на вскрытие сути. Она не верит в «чудеса», лишь в цепь неочевидных причин и следствий, записанную в кристаллических решётках и геологических пластах. Для неё каждый оползень — это глава мемуаров планеты, каждый изгиб слоистых скал — предложение в её летописи, а глухой гул под землёй — шёпот, который она научилась слышать и интерпретировать. Её любознательность, что когда-то была детским восторгом перед каждым камушком, превратилась в систематический, ненасытный голод ко всему, что можно изучить, классифицировать и применить.
+                </div>
+                
+                <div class="text-divider"></div>
+                
+                <div class="character-text">
+                    Воля, закалённая в магме. В ней нет суеты. Её спокойствие — это не безмятежность равнины, а грозное затишье перед извержением. Она терпелива, как континентальные плиты, чье движение незаметно глазу, но необратимо. Однако, когда назревает научный прорыв или возникает угроза, эта воля проявляет себя с вулканической мощью — стремительной, всесокрушающей и преобразующей всё на своём пути. Она не рубит с плеча; она создаёт новую реальность, как лава создаёт новые земли.
+                </div>
+                
+                <div class="image-container">
+                    <div class="corner-accent corner-tl"></div>
+                    <div class="corner-accent corner-tr"></div>
+                    <div class="corner-accent corner-bl"></div>
+                    <div class="corner-accent corner-br"></div>
+                    <img src="профиль.jpg" alt="Нин Гуан">
+                    <div class="image-caption">Аналитический ум, отточенный как обсидиан</div>
+                </div>
+                
+                <div class="character-text">
+                    <span class="text-accent accent-2">◆</span>
+                    Аристократизм духа, а не происхождения. Её элегантность и некоторая отстранённость — это не снобизм, а естественная защита глубокого ума. Она парит над миром бытовых сплетен и сиюминутных страстей, как орёл над ущельем, высматривая добычу — новые гипотезы, неразгаданные тайны земных недр. Она говорит весомо, и каждое её слово, отточенное и полное смысла, ложится в сознание собеседника, как отшлифованный камень.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="bio-section" id="bio">
+        <div class="section-stripes">
+            <div class="stripe stripe-1"></div>
+            <div class="stripe stripe-2"></div>
+            <div class="stripe stripe-3"></div>
+            <div class="stripe stripe-4"></div>
+            <div class="stripe stripe-5"></div>
+            <div class="stripe stripe-6"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">Биография</h2>
+            <div class="bio-content">
+                <div class="bio-text">
+                    Родилась она в приморском городке на востоке Японии, где тихие улочки упираются в бирюзовый простор океана, а вековые сосны склоняются над черепичными крышами. Её семья принадлежала к старинному роду, чье состояние и репутация были выстроены на поколениях усердного труда. Но главным богатством в этом доме были не счета в банках, а безграничная вера в любознательность собственной дочери.
+                </div>
+                
+                <div class="bio-text">
+                    С самого детства мир был для неё огромной загадкой, которую она стремилась разгадать. Пока другие дети резвились в саду, она могла часами сидеть над разобранным до винтика старым будильником, пытаясь понять магию его хода. Её комнату скорее можно было назвать кабинетом юного естествоиспытателя: на полках теснились тома по астрономии и биологии, а на столе, рядом с недоеденным печеньем, стояли склянки с образцами местных минералов и гербарии с изящными полевыми цветами, аккуратно подписанные латинскими названиями. Она не просто собирала их — она изучала, вглядывалась в причудливые узоры на крыльях бабочек через лупу и зарисовывала в блокнот фазы луны. Её ум, острый и пытливый, жаждал знаний обо всем на свете — от тайн глубоководных желобов у родных берегов до далеких туманностей в ночном небе.
+                </div>
+                
+                <div class="bio-text">
+                    Родители, мудрые и прозорливые, не просто поддерживали увлечения дочери — они бережно лелеяли этот живой огонь познания. Они превращали свой дом в порт приписки для всех её начинаний: отец, человек с обширными связями, привозил ей редкие научные трактаты, а мать, обладающая тонким вкусом, обустраивала для неё светлые и уютные кабинеты, где ничто не отвлекало от мысленного полета. Их поддержка не была слепой опекой; это была осознанная инвестиция в талант, который они видели и в котором не сомневались ни секунды. Благодаря им и её собственному, недетскому упорству, путь к статусу ученой был для неё не тернистой тропой, а ясной и хорошо освещенной дорогой.
+                </div>
+                
+                <div class="bio-text">
+                    Однако никакие связи и богатства не смогли бы помочь, имей она посредственный ум. Но девушка, названная при рождении Нин Гуан, была щедро одарена от природы ясным, аналитическим склепом и редкой способностью видеть связь между, казалось бы, разрозненными явлениями. Окончив престижный университет с блистательными рекомендациями, она не стала искать спокойной и денежной должности в крупной корпорации. Вместо этого её, как магнитом, потянуло к неизведанному.
+                </div>
+                
+                <div class="bio-text">
+                    Так она оказалась в рядах международной группы ученых, чья амбициозная и рискованная миссия заключалась в исследовании геологии Энтонии — загадочного региона, чьи недра хранили тайны, способные перевернуть все учебники по геоморфологии. Для Нин Гуан это был вызов, о котором она мечтала: возможность прикоснуться к первозданной истории планета, прочитать каменную летопись, которую писали ветра и земные толчки на протяжении миллионов лет. И в ее глазах, устремленных на карты Энтонии, горел тот самый огонек, который когда-то зажегся в ребенке, разглядывающем диковинные камни на побережье родного городка.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="appearance-section" id="appearance">
+        <div class="section-stripes">
+            <div class="stripe stripe-1"></div>
+            <div class="stripe stripe-2"></div>
+            <div class="stripe stripe-3"></div>
+            <div class="stripe stripe-4"></div>
+            <div class="stripe stripe-5"></div>
+            <div class="stripe stripe-6"></div>
+        </div>
+        <div class="container">
+            <h2 class="section-title">Внешность</h2>
+            <div class="appearance-content">
+                <div class="appearance-text">
+                    Она была воплощением геометрической гармонии — строгая элегантность линий и мягкая женственность изгибов. Её стан, высокий и утончённый, словно выточенный из драгоценной кости, носил отпечаток безупречной осанки, когда каждое движение есть обдуманный жест власти. Плечи, плавно ниспадающие к изящным рукам, и гибкая линия талии создавали силуэт, одновременно хрупкий и незыблемый, подобный древней вазе, что пережила тысячелетия.
+                </div>
+                
+                <div class="appearance-text">
+                    Её фигура, струящаяся в движении, напоминала не цветок, а скорее изысканный клинок — острый, точный и прекрасный в своей смертоносной грации. Платиновые волосы, уложенные в сложную диадему, оттеняли кожу, бледную как первый зимний иней, а несколько выбившихся прядей лишь подчёркивали безупречную строгость чеканного овала лица.
+                </div>
+                
+                <div class="text-divider"></div>
+                
+                <div class="image-container">
+                    <div class="corner-accent corner-tl"></div>
+                    <div class="corner-accent corner-tr"></div>
+                    <div class="corner-accent corner-bl"></div>
+                    <div class="corner-accent corner-br"></div>
+                    <img src="анфас.jpg" alt="Нин Гуан">
+                    <div class="image-caption">Геометрическая гармония и безупречная осанка</div>
+                </div>
+                
+                <div class="appearance-text">
+                    Но главной силой, влекущей и гипнотизирующей, были её глаза. Миндалевидный разрез, исполненный царственного спокойствия, таил в себе пламя не огня, но тлеющего коралла. Этот пронзительный красно-янтарный взгляд обладал пугающей проницательностью, взвешивая и оценивая всё вокруг. И всё это венчала лёгкая, вечная улыбка на устах, тронутых дерзким алым — загадка, в которой читалось обещание и предупреждение одновременно. Она была живым воплощением расчёта, где каждая черта, каждый изгиб тела служили безупречному целому — образу непоколебимой власти, отлитой в совершенную форму.
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const navDots = document.querySelectorAll('.nav-dot');
+            const sections = document.querySelectorAll('section, header');
+            const scrollIndicator = document.querySelector('.scroll-indicator');
+            
+            function updateActiveDot() {
+                let currentSection = '';
+                const scrollPosition = window.scrollY + 100;
+                
+                sections.forEach(section => {
+                    const sectionTop = section.offsetTop;
+                    const sectionHeight = section.clientHeight;
+                    
+                    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
+                        currentSection = section.id;
+                    }
+                });
+                
+                navDots.forEach(dot => {
+                    dot.classList.remove('active');
+                    if (dot.getAttribute('data-section') === currentSection) {
+                        dot.classList.add('active');
+                    }
+                });
+                
+                if (window.scrollY > window.innerHeight * 0.8) {
+                    scrollIndicator.style.opacity = '0';
+                } else {
+                    scrollIndicator.style.opacity = '0.4';
+                }
+            }
+            
+            navDots.forEach(dot => {
+                dot.addEventListener('click', function() {
+                    const sectionId = this.getAttribute('data-section');
+                    const targetSection = document.getElementById(sectionId);
+                    
+                    window.scrollTo({
+                        top: targetSection.offsetTop,
+                        behavior: 'smooth'
+                    });
+                });
+            });
+            
+            window.addEventListener('scroll', updateActiveDot);
+            updateActiveDot();
+            
+            const observerOptions = {
+                threshold: 0.05,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver(function(entries) {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            document.querySelectorAll('.character-text, .bio-text, .appearance-text, .image-container, .info-item, .footer-item').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+            
+            const mineralDots = document.querySelectorAll('.mineral-dot');
+            mineralDots.forEach(dot => {
+                dot.style.animation = `pulse ${2 + Math.random() * 3}s infinite`;
+            });
+            
+            const geoLines = document.querySelectorAll('.geo-line');
+            geoLines.forEach(line => {
+                line.style.transition = 'opacity 0.5s ease';
+            });
+            
+            window.addEventListener('mousemove', function(e) {
+                const mouseX = e.clientX / window.innerWidth;
+                const mouseY = e.clientY / window.innerHeight;
+                
+                geoLines.forEach((line, index) => {
+                    const distanceX = Math.abs((index + 1) / geoLines.length - mouseX);
+                    const distanceY = Math.abs((index + 1) / geoLines.length - mouseY);
+                    const distance = Math.sqrt(distanceX * distanceX + distanceY * distanceY);
+                    
+                    if (distance < 0.3) {
+                        line.style.opacity = '0.15';
+                    } else {
+                        line.style.opacity = '0.08';
+                    }
+                });
+            });
+        });
+    </script>
+</body>
+</html>
